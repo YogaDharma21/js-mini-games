@@ -47,3 +47,60 @@ body {
   padding: 20px;
   box-shadow: var(--shadow);
 }
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.pill-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  box-shadow: var(--shadow);
+}
+
+.pill-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.pill-tab:hover {
+  color: var(--fg);
+  background: var(--surface);
+}
+
+.pill-tab.is-active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.pill-tab:active {
+  transform: scale(0.95);
+}
+
+.game-panel[hidden] {
+  display: none;
+}
