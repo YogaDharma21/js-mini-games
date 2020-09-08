@@ -31,9 +31,21 @@
     };
   }
 
+  function validateGuessInput(raw, min, max) {
+    const value = Number(raw);
+    if (!Number.isInteger(value)) {
+      return { ok: false, error: "Enter a whole integer." };
+    }
+    if (value < min || value > max) {
+      return { ok: false, error: "Guess out of range." };
+    }
+    return { ok: true, value };
+  }
+
   const api = {
     DIFFICULTY_RANGES,
     createGuessGame,
+    validateGuessInput,
   };
 
   if (typeof module !== "undefined" && module.exports) {
