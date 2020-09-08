@@ -42,10 +42,47 @@
     return { ok: true, value };
   }
 
+  function submitGuess(state, raw) {
+    if (state.status !== "playing") {
+      return { state, outcome: "game-over", proximity: null, message: "Round finished." };
+    }
+    const check = validateGuessInput(raw, state.min, state.max);
+    if (!check.ok) {
+      return { state, outcome: "invalid", proximity: null, message: check.error };
+    }
+    const guess = check.value;
+    const attempts = state.attempts + 1;
+    const history = state.history.concat(guess);
+    if (guess === state.target) {
+      const bestScore = state.bestScore === null ? attempts : Math.min(state.bestScore, attempts);
+      const nextState = {
+        ...state,
+        attempts,
+        history,
+        status: "won",
+        lastFeedback: "correct",
+        bestScore,
+      };
+      return { state: nextState, outcome: "correct", proximity: "exact", message: "Solved in " + attempts + " tries." };
+    }
+    const outcome = guess < state.target ? "too-low" : "too-high";
+    const proximity = null;
+    const nextState = {
+      ...state,
+      attempts,
+      history,
+      lastFeedback: outcome,
+    };
+    const hintText = guess < state.target ? "Too low" : "Too high";
+    const proxLabel = proximity ? " (" + proximity + ")" : "";
+    return { state: nextState, outcome, proximity, message: hintText + proxLabel + "." };
+  }
+
   const api = {
     DIFFICULTY_RANGES,
     createGuessGame,
     validateGuessInput,
+    submitGuess,
   };
 
   if (typeof module !== "undefined" && module.exports) {
