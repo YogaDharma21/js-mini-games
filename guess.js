@@ -65,6 +65,16 @@
       };
       return { state: nextState, outcome: "correct", proximity: "exact", message: "Solved in " + attempts + " tries." };
     }
+    if (attempts >= state.maxAttempts) {
+      const nextState = {
+        ...state,
+        attempts,
+        history,
+        status: "lost",
+        lastFeedback: "lost",
+      };
+      return { state: nextState, outcome: "lost", proximity: null, message: "Out of tries. Target was " + state.target + "." };
+    }
     const outcome = guess < state.target ? "too-low" : "too-high";
     const proximity = null;
     const nextState = {
