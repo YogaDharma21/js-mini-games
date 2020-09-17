@@ -42,6 +42,21 @@
     return { ok: true, value };
   }
 
+  function getProximityHint(state, guess) {
+    if (guess === state.target) {
+      return "exact";
+    }
+    const span = Math.max(1, state.max - state.min);
+    const ratio = Math.abs(guess - state.target) / span;
+    if (ratio <= 0.05) {
+      return "hot";
+    }
+    if (ratio <= 0.18) {
+      return "warm";
+    }
+    return "cold";
+  }
+
   function submitGuess(state, raw) {
     if (state.status !== "playing") {
       return { state, outcome: "game-over", proximity: null, message: "Round finished." };
@@ -76,7 +91,7 @@
       return { state: nextState, outcome: "lost", proximity: null, message: "Out of tries. Target was " + state.target + "." };
     }
     const outcome = guess < state.target ? "too-low" : "too-high";
-    const proximity = null;
+    const proximity = getProximityHint(state, guess);
     const nextState = {
       ...state,
       attempts,
@@ -92,6 +107,7 @@
     DIFFICULTY_RANGES,
     createGuessGame,
     validateGuessInput,
+    getProximityHint,
     submitGuess,
   };
 
