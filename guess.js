@@ -103,12 +103,26 @@
     return { state: nextState, outcome, proximity, message: hintText + proxLabel + "." };
   }
 
+  function resetGuessGame(state, options) {
+    const opts = options || {};
+    return createGuessGame({
+      difficulty: opts.difficulty || state.difficulty,
+      min: opts.min,
+      max: opts.max,
+      maxAttempts: opts.maxAttempts,
+      target: opts.target,
+      rng: opts.rng,
+      bestScore: state.bestScore,
+    });
+  }
+
   const api = {
     DIFFICULTY_RANGES,
     createGuessGame,
     validateGuessInput,
     getProximityHint,
     submitGuess,
+    resetGuessGame,
   };
 
   if (typeof module !== "undefined" && module.exports) {
