@@ -32,12 +32,13 @@
   }
 
   function validateGuessInput(raw, min, max) {
-    const value = Number(raw);
-    if (!Number.isInteger(value)) {
+    const text = String(raw === undefined || raw === null ? "" : raw).trim();
+    if (!/^-?\d+$/.test(text)) {
       return { ok: false, error: "Enter a whole integer." };
     }
+    const value = Number.parseInt(text, 10);
     if (value < min || value > max) {
-      return { ok: false, error: "Guess out of range." };
+      return { ok: false, error: "Guess must be between " + min + " and " + max + "." };
     }
     return { ok: true, value };
   }
