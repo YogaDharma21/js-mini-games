@@ -67,6 +67,9 @@
       return { state, outcome: "invalid", proximity: null, message: check.error };
     }
     const guess = check.value;
+    if (state.history.includes(guess)) {
+      return { state, outcome: "duplicate", proximity: null, message: "Already tried " + guess + "." };
+    }
     const attempts = state.attempts + 1;
     const history = state.history.concat(guess);
     if (guess === state.target) {
