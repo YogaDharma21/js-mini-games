@@ -18,8 +18,28 @@
       </nav>
     </header>
     <main class="panels">
+      <section class="card game-panel" id="panel-guess" data-panel="guess">
+        <div class="panel-head">
+          <h2 class="panel-title">Number Guesser</h2>
+          <span class="badge badge-info num" id="guess-status-badge">Playing</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><span class="kpi-label">Range</span><span class="kpi-value num" id="guess-range">1-100</span></div>
+          <div class="kpi-box"><span class="kpi-label">Attempts</span><span class="kpi-value num" id="guess-attempts">0 / 7</span></div>
+          <div class="kpi-box"><span class="kpi-label">Best</span><span class="kpi-value num" id="guess-best">-</span></div>
+        </div>
+        <form class="row-controls" id="guess-form">
+
+          <input class="field num" id="guess-input" type="number" min="1" max="500" placeholder="Enter guess" required>
+          <button class="btn btn-primary" type="submit">Guess</button>
+          <button class="btn" id="guess-reset" type="button">New Round</button>
+        </form>
+        <p class="feedback-line" id="guess-feedback">Pick an integer within range.</p>
+        <div class="guess-chips" id="guess-history"></div>
+      </section>
     </main>
   </div>
+  <script src="guess.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
