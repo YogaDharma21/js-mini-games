@@ -212,3 +212,24 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   font-weight: 500;
   letter-spacing: -0.015em;
 }
+
+.guess-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.guess-chip {
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.feedback-line {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
