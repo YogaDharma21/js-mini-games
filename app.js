@@ -43,6 +43,55 @@
     tabs.forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
     });
+
+    const Guess = root.GuessGame;
+    const guessFormEl = document.getElementById("guess-form");
+    const guessInputEl = document.getElementById("guess-input");
+    const guessResetEl = document.getElementById("guess-reset");
+    const guessDiffEl = document.getElementById("guess-difficulty");
+    const guessRangeEl = document.getElementById("guess-range");
+    const guessAttemptsEl = document.getElementById("guess-attempts");
+    const guessBestEl = document.getElementById("guess-best");
+    const guessBadgeEl = document.getElementById("guess-status-badge");
+    const guessFeedbackEl = document.getElementById("guess-feedback");
+    const guessHistoryEl = document.getElementById("guess-history");
+    if (Guess && guessFormEl) {
+      let guessState = Guess.createGuessGame({ bestScore: stats.guessBest });
+      function renderGuess() {
+        if (guessRangeEl) guessRangeEl.textContent = guessState.min + "-" + guessState.max;
+        if (guessAttemptsEl) guessAttemptsEl.textContent = guessState.attempts + " / " + guessState.maxAttempts;
+        if (guessBestEl) guessBestEl.textContent = guessState.bestScore === null ? "-" : String(guessState.bestScore);
+        if (guessBadgeEl) {
+          guessBadgeEl.textContent = guessState.status === "won" ? "Won" : guessState.status === "lost" ? "Lost" : "Playing";
+          guessBadgeEl.className = "badge num " + (guessState.status === "won" ? "badge-win" : guessState.status === "lost" ? "badge-loss" : "badge-info");
+        }
+        if (guessHistoryEl) {
+          guessHistoryEl.innerHTML = "";
+          guessState.history.forEach((val) => {
+            const chip = document.createElement("span");
+            chip.className = "guess-chip num";
+            chip.textContent = String(val);
+            guessHistoryEl.appendChild(chip);
+          });
+        }
+      }
+      guessFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = Guess.submitGuess(guessState, guessInputEl ? guessInputEl.value : "");
+        guessState = res.state;
+        if (guessFeedbackEl) guessFeedbackEl.textContent = res.message;
+        if (guessInputEl) guessInputEl.value = "";
+        renderGuess();
+      });
+      function resetGuess() {
+        guessState = Guess.resetGuessGame(guessState, { });
+        if (guessFeedbackEl) guessFeedbackEl.textContent = "Pick an integer within range.";
+
+        renderGuess();
+      }
+      if (guessResetEl) guessResetEl.addEventListener("click", resetGuess);
+      renderGuess();
+    }
   }
 
   if (typeof document !== "undefined") {
