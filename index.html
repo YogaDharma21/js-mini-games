@@ -29,7 +29,11 @@
           <div class="kpi-box"><span class="kpi-label">Best</span><span class="kpi-value num" id="guess-best">-</span></div>
         </div>
         <form class="row-controls" id="guess-form">
-
+            <select class="field" id="guess-difficulty" aria-label="Difficulty">
+              <option value="easy">Easy (1-50)</option>
+              <option value="normal" selected>Normal (1-100)</option>
+              <option value="hard">Hard (1-500)</option>
+            </select>
           <input class="field num" id="guess-input" type="number" min="1" max="500" placeholder="Enter guess" required>
           <button class="btn btn-primary" type="submit">Guess</button>
           <button class="btn" id="guess-reset" type="button">New Round</button>

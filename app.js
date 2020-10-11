@@ -56,7 +56,7 @@
     const guessFeedbackEl = document.getElementById("guess-feedback");
     const guessHistoryEl = document.getElementById("guess-history");
     if (Guess && guessFormEl) {
-      let guessState = Guess.createGuessGame({ bestScore: stats.guessBest });
+      let guessState = Guess.createGuessGame({ difficulty: guessDiffEl ? guessDiffEl.value : "normal", bestScore: stats.guessBest });
       function renderGuess() {
         if (guessRangeEl) guessRangeEl.textContent = guessState.min + "-" + guessState.max;
         if (guessAttemptsEl) guessAttemptsEl.textContent = guessState.attempts + " / " + guessState.maxAttempts;
@@ -84,12 +84,13 @@
         renderGuess();
       });
       function resetGuess() {
-        guessState = Guess.resetGuessGame(guessState, { });
+        guessState = Guess.resetGuessGame(guessState, { difficulty: guessDiffEl ? guessDiffEl.value : "normal", });
         if (guessFeedbackEl) guessFeedbackEl.textContent = "Pick an integer within range.";
 
         renderGuess();
       }
       if (guessResetEl) guessResetEl.addEventListener("click", resetGuess);
+      if (guessDiffEl) guessDiffEl.addEventListener("change", resetGuess);
       renderGuess();
     }
   }
