@@ -80,6 +80,10 @@
         const res = Guess.submitGuess(guessState, guessInputEl ? guessInputEl.value : "");
         guessState = res.state;
         if (guessFeedbackEl) guessFeedbackEl.textContent = res.message;
+        if (guessState.bestScore !== stats.guessBest) {
+          stats.guessBest = guessState.bestScore;
+          saveStats(stats);
+        }
         if (guessInputEl) guessInputEl.value = "";
         renderGuess();
       });
