@@ -90,7 +90,7 @@
       function resetGuess() {
         guessState = Guess.resetGuessGame(guessState, { difficulty: guessDiffEl ? guessDiffEl.value : "normal", });
         if (guessFeedbackEl) guessFeedbackEl.textContent = "Pick an integer within range.";
-
+      if (guessInputEl) { guessInputEl.value = ""; guessInputEl.focus(); }
         renderGuess();
       }
       if (guessResetEl) guessResetEl.addEventListener("click", resetGuess);
