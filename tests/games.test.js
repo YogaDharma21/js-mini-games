@@ -13,3 +13,19 @@ test("GuessGame validates whole integers and resolves winning guess", () => {
   assert.equal(win.state.status, "won");
   assert.equal(win.state.attempts, 2);
 });
+
+test("GuessGame enforces maxAttempts, duplicate guard, and preserves bestScore", () => {
+  let state = GuessGame.createGuessGame({ min: 1, max: 20, maxAttempts: 2, target: 15 });
+  state = GuessGame.submitGuess(state, "5").state;
+  const dup = GuessGame.submitGuess(state, "5");
+  assert.equal(dup.outcome, "duplicate");
+  assert.equal(dup.state.attempts, 1);
+  const lost = GuessGame.submitGuess(dup.state, "8");
+  assert.equal(lost.outcome, "lost");
+  assert.equal(lost.state.status, "lost");
+  let winState = GuessGame.createGuessGame({ target: 10, bestScore: null });
+  winState = GuessGame.submitGuess(winState, "10").state;
+  assert.equal(winState.bestScore, 1);
+  const nextRound = GuessGame.resetGuessGame(winState, { target: 25 });
+  assert.equal(nextRound.bestScore, 1);
+});
