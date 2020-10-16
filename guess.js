@@ -7,6 +7,10 @@
     hard: { min: 1, max: 500, maxAttempts: 10 },
   };
 
+  function clampRange(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
   function createGuessGame(options) {
     const opts = options || {};
     const tier = DIFFICULTY_RANGES[opts.difficulty] || DIFFICULTY_RANGES.normal;
@@ -15,7 +19,7 @@
     const maxAttempts = Number.isInteger(opts.maxAttempts) ? opts.maxAttempts : tier.maxAttempts;
     const rng = typeof opts.rng === "function" ? opts.rng : Math.random;
     const target = Number.isInteger(opts.target)
-      ? Math.min(max, Math.max(min, opts.target))
+      ? clampRange(opts.target, min, max)
       : Math.floor(rng() * (max - min + 1)) + min;
     return {
       difficulty: opts.difficulty || "normal",
@@ -123,6 +127,7 @@
   const api = {
     DIFFICULTY_RANGES,
     createGuessGame,
+    clampRange,
     validateGuessInput,
     getProximityHint,
     submitGuess,
