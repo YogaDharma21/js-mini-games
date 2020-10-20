@@ -25,10 +25,17 @@
     return BEATS[p] === c ? "win" : "lose";
   }
 
+  function pickCpuChoice(rng) {
+    const rand = typeof rng === "function" ? rng : Math.random;
+    const idx = Math.floor(rand() * CHOICES.length) % CHOICES.length;
+    return CHOICES[idx];
+  }
+
   const api = {
     CHOICES,
     normalizeChoice,
     decideRound,
+    pickCpuChoice,
   };
 
   if (typeof module !== "undefined" && module.exports) {
