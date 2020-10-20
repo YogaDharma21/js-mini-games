@@ -31,11 +31,58 @@
     return CHOICES[idx];
   }
 
+  function createMatchState(targetWins, bestStreak) {
+    return {
+      targetWins: typeof targetWins === "number" ? targetWins : 3,
+      playerScore: 0,
+      cpuScore: 0,
+      draws: 0,
+      streak: 0,
+      bestStreak: typeof bestStreak === "number" ? bestStreak : 0,
+      rounds: [],
+      matchWinner: null,
+    };
+  }
+
+  function playRound(state, rawChoice, rng) {
+    const player = normalizeChoice(rawChoice);
+    if (!player) {
+      return { state, ignored: true, reason: "Invalid move." };
+    }
+    const cpu = pickCpuChoice(rng);
+    const outcome = decideRound(player, cpu);
+    const playerScore = state.playerScore + (outcome === "win" ? 1 : 0);
+    const cpuScore = state.cpuScore + (outcome === "lose" ? 1 : 0);
+    const draws = state.draws + (outcome === "draw" ? 1 : 0);
+    const streak = state.streak;
+    const bestStreak = state.bestStreak;
+    const matchWinner = null;
+    const roundEntry = {
+      round: state.rounds.length + 1,
+      player,
+      cpu,
+      outcome,
+    };
+    const nextState = {
+      ...state,
+      playerScore,
+      cpuScore,
+      draws,
+      streak,
+      bestStreak,
+      matchWinner,
+      rounds: state.rounds.concat(roundEntry),
+    };
+    return { state: nextState, ignored: false, round: roundEntry };
+  }
+
   const api = {
     CHOICES,
     normalizeChoice,
     decideRound,
     pickCpuChoice,
+    createMatchState,
+    playRound,
   };
 
   if (typeof module !== "undefined" && module.exports) {
