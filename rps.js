@@ -54,8 +54,8 @@
     const playerScore = state.playerScore + (outcome === "win" ? 1 : 0);
     const cpuScore = state.cpuScore + (outcome === "lose" ? 1 : 0);
     const draws = state.draws + (outcome === "draw" ? 1 : 0);
-    const streak = state.streak;
-    const bestStreak = state.bestStreak;
+    const streak = outcome === "win" ? state.streak + 1 : outcome === "lose" ? 0 : state.streak;
+    const bestStreak = Math.max(state.bestStreak, streak);
     const matchWinner = null;
     const roundEntry = {
       round: state.rounds.length + 1,
