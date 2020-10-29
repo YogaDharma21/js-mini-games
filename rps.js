@@ -56,7 +56,11 @@
     const draws = state.draws + (outcome === "draw" ? 1 : 0);
     const streak = outcome === "win" ? state.streak + 1 : outcome === "lose" ? 0 : state.streak;
     const bestStreak = Math.max(state.bestStreak, streak);
-    const matchWinner = null;
+    let matchWinner = null;
+    if (state.targetWins > 0) {
+      if (playerScore >= state.targetWins) matchWinner = "player";
+      else if (cpuScore >= state.targetWins) matchWinner = "cpu";
+    }
     const roundEntry = {
       round: state.rounds.length + 1,
       player,
@@ -76,6 +80,11 @@
     return { state: nextState, ignored: false, round: roundEntry };
   }
 
+  function resetMatch(state, targetWins) {
+    const nextTarget = typeof targetWins === "number" ? targetWins : state.targetWins;
+    return createMatchState(nextTarget, 0);
+  }
+
   const api = {
     CHOICES,
     normalizeChoice,
@@ -83,6 +92,7 @@
     pickCpuChoice,
     createMatchState,
     playRound,
+    resetMatch,
   };
 
   if (typeof module !== "undefined" && module.exports) {
