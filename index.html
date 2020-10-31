@@ -41,9 +41,34 @@
         <p class="feedback-line" id="guess-feedback">Pick an integer within range.</p>
         <div class="guess-chips" id="guess-history"></div>
       </section>
+      <section class="card game-panel" id="panel-rps" data-panel="rps" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">Rock Paper Scissors</h2>
+          <div class="row-controls">
+            <select class="field" id="rps-mode" aria-label="Match mode">
+              <option value="3" selected>First to 3</option>
+              <option value="0">Endless</option>
+            </select>
+            <button class="btn" id="rps-reset" type="button">Reset Match</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><span class="kpi-label">Player</span><span class="kpi-value num" id="rps-player-score">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">CPU</span><span class="kpi-value num" id="rps-cpu-score">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">Streak</span><span class="kpi-value num" id="rps-streak">0</span></div>
+        </div>
+        <div class="rps-choices">
+          <button class="btn rps-btn" type="button" data-rps="rock">Rock (R)</button>
+          <button class="btn rps-btn" type="button" data-rps="paper">Paper (P)</button>
+          <button class="btn rps-btn" type="button" data-rps="scissors">Scissors (S)</button>
+        </div>
+        <p class="feedback-line" id="rps-status">Choose a move to start.</p>
+        <ul class="round-log" id="rps-log"></ul>
+      </section>
     </main>
   </div>
   <script src="guess.js"></script>
+  <script src="rps.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
