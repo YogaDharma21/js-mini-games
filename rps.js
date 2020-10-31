@@ -45,6 +45,9 @@
   }
 
   function playRound(state, rawChoice, rng) {
+    if (state.matchWinner !== null) {
+      return { state, ignored: true, reason: "Match already finished." };
+    }
     const player = normalizeChoice(rawChoice);
     if (!player) {
       return { state, ignored: true, reason: "Invalid move." };
