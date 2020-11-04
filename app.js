@@ -97,6 +97,54 @@
       if (guessDiffEl) guessDiffEl.addEventListener("change", resetGuess);
       renderGuess();
     }
+
+    const Rps = root.RpsGame;
+    const rpsBtns = Array.from(document.querySelectorAll("[data-rps]"));
+    const rpsModeEl = document.getElementById("rps-mode");
+    const rpsResetEl = document.getElementById("rps-reset");
+    const rpsPlayerEl = document.getElementById("rps-player-score");
+    const rpsCpuEl = document.getElementById("rps-cpu-score");
+    const rpsStreakEl = document.getElementById("rps-streak");
+    const rpsStatusEl = document.getElementById("rps-status");
+    const rpsLogEl = document.getElementById("rps-log");
+    if (Rps && rpsBtns.length > 0) {
+      let rpsState = Rps.createMatchState(rpsModeEl ? Number(rpsModeEl.value) : 3, stats.rpsBestStreak);
+      function renderRps(lastRound) {
+        if (rpsPlayerEl) rpsPlayerEl.textContent = String(rpsState.playerScore);
+        if (rpsCpuEl) rpsCpuEl.textContent = String(rpsState.cpuScore);
+        if (rpsStreakEl) rpsStreakEl.textContent = String(rpsState.streak);
+        rpsBtns.forEach((btn) => {
+          const isWinMove = lastRound && lastRound.outcome === "win" && btn.getAttribute("data-rps") === lastRound.player;
+          btn.classList.toggle("is-win", Boolean(isWinMove));
+        });
+        if (rpsStatusEl) {
+          if (rpsState.matchWinner === "player") rpsStatusEl.textContent = "Match won by Player.";
+          else if (rpsState.matchWinner === "cpu") rpsStatusEl.textContent = "Match won by CPU.";
+          else if (lastRound) rpsStatusEl.textContent = lastRound.player + " vs " + lastRound.cpu + ": " + Rps.formatOutcomeLabel(lastRound.outcome) + ".";
+          else rpsStatusEl.textContent = "Choose a move to start.";
+        }
+      }
+      function handleRpsMove(choice) {
+        const res = Rps.playRound(rpsState, choice);
+        rpsState = res.state;
+        if (rpsState.bestStreak > stats.rpsBestStreak) {
+          stats.rpsBestStreak = rpsState.bestStreak;
+          saveStats(stats);
+        }
+        renderRps(res.round || null);
+      }
+      rpsBtns.forEach((btn) => {
+        btn.addEventListener("click", () => handleRpsMove(btn.getAttribute("data-rps")));
+      });
+      function resetRps() {
+        const tw = rpsModeEl ? Number(rpsModeEl.value) : 3;
+        rpsState = Rps.resetMatch(rpsState, tw);
+        renderRps(null);
+      }
+      if (rpsResetEl) rpsResetEl.addEventListener("click", resetRps);
+      if (rpsModeEl) rpsModeEl.addEventListener("change", resetRps);
+      renderRps(null);
+    }
   }
 
   if (typeof document !== "undefined") {

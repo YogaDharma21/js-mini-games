@@ -25,6 +25,12 @@
     return BEATS[p] === c ? "win" : "lose";
   }
 
+  function formatOutcomeLabel(outcome) {
+    if (outcome === "win") return "Win";
+    if (outcome === "lose") return "Loss";
+    return "Draw";
+  }
+
   function pickCpuChoice(rng) {
     const rand = typeof rng === "function" ? rng : Math.random;
     const idx = Math.floor(rand() * CHOICES.length) % CHOICES.length;
@@ -92,6 +98,7 @@
     CHOICES,
     normalizeChoice,
     decideRound,
+    formatOutcomeLabel,
     pickCpuChoice,
     createMatchState,
     playRound,
