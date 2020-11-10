@@ -143,6 +143,13 @@
       }
       if (rpsResetEl) rpsResetEl.addEventListener("click", resetRps);
       if (rpsModeEl) rpsModeEl.addEventListener("change", resetRps);
+      document.addEventListener("keydown", (e) => {
+        if (activeTab !== "rps" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        const key = e.key.toLowerCase();
+        if (key === "r") handleRpsMove("rock");
+        else if (key === "p") handleRpsMove("paper");
+        else if (key === "s") handleRpsMove("scissors");
+      });
       renderRps(null);
     }
   }
