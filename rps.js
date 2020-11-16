@@ -91,7 +91,7 @@
 
   function resetMatch(state, targetWins) {
     const nextTarget = typeof targetWins === "number" ? targetWins : state.targetWins;
-    return createMatchState(nextTarget, 0);
+    return createMatchState(nextTarget, state.bestStreak);
   }
 
   const api = {
