@@ -123,6 +123,21 @@
           else if (lastRound) rpsStatusEl.textContent = lastRound.player + " vs " + lastRound.cpu + ": " + Rps.formatOutcomeLabel(lastRound.outcome) + ".";
           else rpsStatusEl.textContent = "Choose a move to start.";
         }
+        if (rpsLogEl) {
+          rpsLogEl.innerHTML = "";
+          rpsState.rounds.slice(-5).reverse().forEach((r) => {
+            const li = document.createElement("li");
+            li.className = "round-row";
+            const spanMove = document.createElement("span");
+            spanMove.textContent = "#" + r.round + " " + r.player + " vs " + r.cpu;
+            const spanOut = document.createElement("span");
+            spanOut.className = "badge " + (r.outcome === "win" ? "badge-win" : r.outcome === "lose" ? "badge-loss" : "badge-warn");
+            spanOut.textContent = Rps.formatOutcomeLabel(r.outcome);
+            li.appendChild(spanMove);
+            li.appendChild(spanOut);
+            rpsLogEl.appendChild(li);
+          });
+        }
       }
       function handleRpsMove(choice) {
         const res = Rps.playRound(rpsState, choice);
