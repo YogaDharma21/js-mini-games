@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const GuessGame = require("../guess.js");
+const RpsGame = require("../rps.js");
 
 test("GuessGame validates whole integers and resolves winning guess", () => {
   const g = GuessGame.createGuessGame({ target: 42 });
@@ -28,4 +29,17 @@ test("GuessGame enforces maxAttempts, duplicate guard, and preserves bestScore",
   assert.equal(winState.bestScore, 1);
   const nextRound = GuessGame.resetGuessGame(winState, { target: 25 });
   assert.equal(nextRound.bestScore, 1);
+});
+
+test("RpsGame resolves outcome matrix and tracks streak", () => {
+  assert.equal(RpsGame.decideRound("rock", "scissors"), "win");
+  assert.equal(RpsGame.decideRound("rock", "paper"), "lose");
+  assert.equal(RpsGame.decideRound("paper", "paper"), "draw");
+  let match = RpsGame.createMatchState(0);
+  match = RpsGame.playRound(match, "rock", () => 0.99).state; // scissors
+  assert.equal(match.streak, 1);
+  assert.equal(match.bestStreak, 1);
+  match = RpsGame.playRound(match, "rock", () => 0.4).state; // paper
+  assert.equal(match.streak, 0);
+  assert.equal(match.bestStreak, 1);
 });
