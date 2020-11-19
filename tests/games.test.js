@@ -43,3 +43,15 @@ test("RpsGame resolves outcome matrix and tracks streak", () => {
   assert.equal(match.streak, 0);
   assert.equal(match.bestStreak, 1);
 });
+
+test("RpsGame stops best-of-5 match on winner and preserves bestStreak on reset", () => {
+  let match = RpsGame.createMatchState(2);
+  match = RpsGame.playRound(match, "paper", () => 0.0).state; // rock
+  match = RpsGame.playRound(match, "paper", () => 0.0).state;
+  assert.equal(match.matchWinner, "player");
+  const extra = RpsGame.playRound(match, "rock", () => 0.0);
+  assert.equal(extra.ignored, true);
+  const reset = RpsGame.resetMatch(match);
+  assert.equal(reset.playerScore, 0);
+  assert.equal(reset.bestStreak, 2);
+});
