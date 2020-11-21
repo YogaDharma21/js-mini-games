@@ -264,3 +264,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   background: var(--inset);
   font-size: 13px;
 }
+
+.rps-btn.is-win {
+  border-color: var(--emerald);
+  background: var(--emerald-bg);
+}
