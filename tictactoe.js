@@ -26,9 +26,21 @@
     };
   }
 
+  function checkWinner(board) {
+    for (let i = 0; i < WIN_LINES.length; i += 1) {
+      const line = WIN_LINES[i];
+      const a = board[line[0]];
+      if (a && a === board[line[1]] && a === board[line[2]]) {
+        return { winner: a, line };
+      }
+    }
+    return { winner: null, line: null };
+  }
+
   const api = {
     WIN_LINES,
     createBoardState,
+    checkWinner,
   };
 
   if (typeof module !== "undefined" && module.exports) {
