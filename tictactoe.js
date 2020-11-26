@@ -37,10 +37,35 @@
     return { winner: null, line: null };
   }
 
+  function makeMove(state, index) {
+
+    if (state.winner !== null || state.board[index] !== null) {
+      return { state, ok: false };
+    }
+    const board = state.board.slice();
+    board[index] = state.turn;
+    const result = checkWinner(board);
+    const scores = { ...state.scores };
+    if (result.winner === "X" || result.winner === "O") {
+      scores[result.winner] += 1;
+    }
+    const nextTurn = state.turn === "X" ? "O" : "X";
+    const nextState = {
+      ...state,
+      board,
+      turn: result.winner ? state.turn : nextTurn,
+      winner: result.winner,
+      winLine: result.line,
+      scores,
+    };
+    return { state: nextState, ok: true };
+  }
+
   const api = {
     WIN_LINES,
     createBoardState,
     checkWinner,
+    makeMove,
   };
 
   if (typeof module !== "undefined" && module.exports) {
