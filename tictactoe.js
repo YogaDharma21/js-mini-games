@@ -34,6 +34,9 @@
         return { winner: a, line };
       }
     }
+    if (board.every(Boolean)) {
+      return { winner: "draw", line: null };
+    }
     return { winner: null, line: null };
   }
 
@@ -48,6 +51,8 @@
     const scores = { ...state.scores };
     if (result.winner === "X" || result.winner === "O") {
       scores[result.winner] += 1;
+    } else if (result.winner === "draw") {
+      scores.draws += 1;
     }
     const nextTurn = state.turn === "X" ? "O" : "X";
     const nextState = {
