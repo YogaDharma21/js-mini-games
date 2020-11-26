@@ -66,11 +66,28 @@
     return { state: nextState, ok: true };
   }
 
+  function getAvailableMoves(board) {
+    const moves = [];
+    for (let i = 0; i < board.length; i += 1) {
+      if (board[i] === null) moves.push(i);
+    }
+    return moves;
+  }
+
+  function chooseCpuMove(board, cpuMark, rng) {
+    const open = getAvailableMoves(board);
+    if (open.length === 0) return null;
+    const rand = typeof rng === "function" ? rng : Math.random;
+    return open[Math.floor(rand() * open.length) % open.length];
+  }
+
   const api = {
     WIN_LINES,
     createBoardState,
     checkWinner,
     makeMove,
+    getAvailableMoves,
+    chooseCpuMove,
   };
 
   if (typeof module !== "undefined" && module.exports) {
