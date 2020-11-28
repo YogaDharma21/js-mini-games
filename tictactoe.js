@@ -75,6 +75,19 @@
   }
 
   function chooseCpuMove(board, cpuMark, rng) {
+    const mark = cpuMark === "X" ? "X" : "O";
+    const opp = mark === "X" ? "O" : "X";
+    const moves = getAvailableMoves(board);
+    for (let i = 0; i < moves.length; i += 1) {
+      const p = board.slice();
+      p[moves[i]] = mark;
+      if (checkWinner(p).winner === mark) return moves[i];
+    }
+    for (let i = 0; i < moves.length; i += 1) {
+      const p = board.slice();
+      p[moves[i]] = opp;
+      if (checkWinner(p).winner === opp) return moves[i];
+    }
     const open = getAvailableMoves(board);
     if (open.length === 0) return null;
     const rand = typeof rng === "function" ? rng : Math.random;
