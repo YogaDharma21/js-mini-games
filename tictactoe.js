@@ -100,6 +100,12 @@
     return open[Math.floor(rand() * open.length) % open.length];
   }
 
+  function resetRound(state, alternateStarter) {
+    const shouldAlt = alternateStarter !== false;
+    const nextStarter = shouldAlt ? (state.starter === "X" ? "O" : "X") : state.starter;
+    return createBoardState(state.mode, nextStarter, state.scores);
+  }
+
   const api = {
     WIN_LINES,
     createBoardState,
@@ -107,6 +113,7 @@
     makeMove,
     getAvailableMoves,
     chooseCpuMove,
+    resetRound,
   };
 
   if (typeof module !== "undefined" && module.exports) {
