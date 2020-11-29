@@ -88,6 +88,12 @@
       p[moves[i]] = opp;
       if (checkWinner(p).winner === opp) return moves[i];
     }
+    if (board[4] === null) return 4;
+    const corners = [0, 2, 6, 8].filter((c) => board[c] === null);
+    if (corners.length > 0) {
+      const rand = typeof rng === "function" ? rng : Math.random;
+      return corners[Math.floor(rand() * corners.length) % corners.length];
+    }
     const open = getAvailableMoves(board);
     if (open.length === 0) return null;
     const rand = typeof rng === "function" ? rng : Math.random;
