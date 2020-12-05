@@ -269,3 +269,32 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   border-color: var(--emerald);
   background: var(--emerald-bg);
 }
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 92px);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.ttt-cell {
+  width: 92px;
+  height: 92px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 28px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ttt-cell:active {
+  transform: scale(0.95);
+}
+
+.ttt-cell.is-win {
+  border-color: var(--emerald);
+  background: var(--emerald-bg);
+}
