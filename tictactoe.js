@@ -41,7 +41,9 @@
   }
 
   function makeMove(state, index) {
-
+    if (!Number.isInteger(index) || index < 0 || index > 8) {
+      return { state, ok: false };
+    }
     if (state.winner !== null || state.board[index] !== null) {
       return { state, ok: false };
     }
