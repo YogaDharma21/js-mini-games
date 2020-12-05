@@ -65,10 +65,40 @@
         <p class="feedback-line" id="rps-status">Choose a move to start.</p>
         <ul class="round-log" id="rps-log"></ul>
       </section>
+      <section class="card game-panel" id="panel-ttt" data-panel="ttt" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">Tic-Tac-Toe</h2>
+          <div class="row-controls">
+            <select class="field" id="ttt-mode" aria-label="Opponent mode">
+              <option value="pvp">2 Players</option>
+              <option value="cpu" selected>vs CPU</option>
+            </select>
+            <button class="btn" id="ttt-new-round" type="button">New Round</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><span class="kpi-label">X Wins</span><span class="kpi-value num" id="ttt-score-x">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">Draws</span><span class="kpi-value num" id="ttt-score-draws">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">O Wins</span><span class="kpi-value num" id="ttt-score-o">0</span></div>
+        </div>
+        <p class="feedback-line" id="ttt-status">Turn: X</p>
+        <div class="ttt-board" id="ttt-board">
+          <button class="ttt-cell num" type="button" data-cell="0" aria-label="Cell 1"></button>
+          <button class="ttt-cell num" type="button" data-cell="1" aria-label="Cell 2"></button>
+          <button class="ttt-cell num" type="button" data-cell="2" aria-label="Cell 3"></button>
+          <button class="ttt-cell num" type="button" data-cell="3" aria-label="Cell 4"></button>
+          <button class="ttt-cell num" type="button" data-cell="4" aria-label="Cell 5"></button>
+          <button class="ttt-cell num" type="button" data-cell="5" aria-label="Cell 6"></button>
+          <button class="ttt-cell num" type="button" data-cell="6" aria-label="Cell 7"></button>
+          <button class="ttt-cell num" type="button" data-cell="7" aria-label="Cell 8"></button>
+          <button class="ttt-cell num" type="button" data-cell="8" aria-label="Cell 9"></button>
+        </div>
+      </section>
     </main>
   </div>
   <script src="guess.js"></script>
   <script src="rps.js"></script>
+  <script src="tictactoe.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
