@@ -167,6 +167,61 @@
       });
       renderRps(null);
     }
+
+    const Ttt = root.TicTacToe;
+    const tttCells = Array.from(document.querySelectorAll("[data-cell]"));
+    const tttModeEl = document.getElementById("ttt-mode");
+    const tttNewRoundEl = document.getElementById("ttt-new-round");
+    const tttResetScoresEl = document.getElementById("ttt-reset-scores");
+    const tttStatusEl = document.getElementById("ttt-status");
+    const tttScoreX = document.getElementById("ttt-score-x");
+    const tttScoreD = document.getElementById("ttt-score-draws");
+    const tttScoreO = document.getElementById("ttt-score-o");
+    if (Ttt && tttCells.length === 9) {
+      let tttState = Ttt.createBoardState(tttModeEl ? tttModeEl.value : "cpu");
+      function renderTtt() {
+        tttCells.forEach((cell, idx) => {
+          const mark = tttState.board[idx];
+          cell.textContent = mark || "";
+          if (mark) cell.setAttribute("data-mark", mark);
+          else cell.removeAttribute("data-mark");
+          cell.classList.toggle("is-win", Boolean(tttState.winLine && tttState.winLine.includes(idx)));
+        });
+        if (tttScoreX) tttScoreX.textContent = String(tttState.scores.X);
+        if (tttScoreD) tttScoreD.textContent = String(tttState.scores.draws);
+        if (tttScoreO) tttScoreO.textContent = String(tttState.scores.O);
+        if (tttStatusEl) {
+          if (tttState.winner === "draw") tttStatusEl.textContent = "Draw round.";
+          else if (tttState.winner) tttStatusEl.textContent = "Winner: " + tttState.winner;
+          else tttStatusEl.textContent = "Turn: " + tttState.turn;
+        }
+      }
+      function handleTttCell(idx) {
+        const res = Ttt.makeMove(tttState, idx);
+        if (!res.ok) return;
+        tttState = res.state;
+        renderTtt();
+      }
+      tttCells.forEach((cell) => {
+        cell.addEventListener("click", () => handleTttCell(Number(cell.getAttribute("data-cell"))));
+      });
+      function newTttRound() {
+        tttState = Ttt.resetRound(tttState, true);
+        if (tttState.mode === "cpu" && tttState.turn === "O" && tttState.winner === null) {
+          const cpuIdx = Ttt.chooseCpuMove(tttState.board, "O");
+          if (cpuIdx !== null) tttState = Ttt.makeMove(tttState, cpuIdx).state;
+        }
+        renderTtt();
+      }
+      if (tttNewRoundEl) tttNewRoundEl.addEventListener("click", newTttRound);
+      if (tttModeEl) {
+        tttModeEl.addEventListener("change", () => {
+          tttState = Ttt.createBoardState(tttModeEl.value);
+          renderTtt();
+        });
+      }
+      renderTtt();
+    }
   }
 
   if (typeof document !== "undefined") {
