@@ -200,6 +200,12 @@
         const res = Ttt.makeMove(tttState, idx);
         if (!res.ok) return;
         tttState = res.state;
+        if (tttState.mode === "cpu" && tttState.turn === "O") {
+          const cpuIdx = Ttt.chooseCpuMove(tttState.board, "O");
+          if (cpuIdx !== null) {
+            tttState = Ttt.makeMove(tttState, cpuIdx).state;
+          }
+        }
         renderTtt();
       }
       tttCells.forEach((cell) => {
