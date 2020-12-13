@@ -226,6 +226,17 @@
           renderTtt();
         });
       }
+      if (tttResetScoresEl) {
+        tttResetScoresEl.addEventListener("click", () => {
+          tttState = Ttt.createBoardState(tttModeEl ? tttModeEl.value : "cpu");
+          renderTtt();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (activeTab !== "ttt" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+        const n = Number.parseInt(e.key, 10);
+        if (n >= 1 && n <= 9) handleTttCell(n - 1);
+      });
       renderTtt();
     }
   }
