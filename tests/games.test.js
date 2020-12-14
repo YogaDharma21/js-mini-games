@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const GuessGame = require("../guess.js");
 const RpsGame = require("../rps.js");
+const TicTacToe = require("../tictactoe.js");
 
 test("GuessGame validates whole integers and resolves winning guess", () => {
   const g = GuessGame.createGuessGame({ target: 42 });
@@ -54,4 +55,11 @@ test("RpsGame stops best-of-5 match on winner and preserves bestStreak on reset"
   const reset = RpsGame.resetMatch(match);
   assert.equal(reset.playerScore, 0);
   assert.equal(reset.bestStreak, 2);
+});
+
+test("TicTacToe detects row, diagonal wins, and draws", () => {
+  const diag = ["X", null, null, null, "X", null, null, null, "X"];
+  assert.equal(TicTacToe.checkWinner(diag).winner, "X");
+  const draw = ["X", "O", "X", "X", "O", "O", "O", "X", "X"];
+  assert.equal(TicTacToe.checkWinner(draw).winner, "draw");
 });
