@@ -63,3 +63,13 @@ test("TicTacToe detects row, diagonal wins, and draws", () => {
   const draw = ["X", "O", "X", "X", "O", "O", "O", "X", "X"];
   assert.equal(TicTacToe.checkWinner(draw).winner, "draw");
 });
+
+test("TicTacToe CPU wins or blocks threats and rejects out-of-bounds", () => {
+  const winBoard = ["O", "O", null, "X", "X", null, null, null, null];
+  assert.equal(TicTacToe.chooseCpuMove(winBoard, "O"), 2);
+  const blockBoard = ["X", "X", null, "O", null, null, null, null, null];
+  assert.equal(TicTacToe.chooseCpuMove(blockBoard, "O"), 2);
+  const st = TicTacToe.createBoardState("pvp");
+  assert.equal(TicTacToe.makeMove(st, 9).ok, false);
+  assert.equal(TicTacToe.makeMove(st, -1).ok, false);
+});
