@@ -76,20 +76,26 @@
     return moves;
   }
 
+  function findTacticalMove(board, mark) {
+    const moves = getAvailableMoves(board);
+    for (let i = 0; i < moves.length; i += 1) {
+      const idx = moves[i];
+      const probe = board.slice();
+      probe[idx] = mark;
+      if (checkWinner(probe).winner === mark) {
+        return idx;
+      }
+    }
+    return null;
+  }
+
   function chooseCpuMove(board, cpuMark, rng) {
     const mark = cpuMark === "X" ? "X" : "O";
     const opp = mark === "X" ? "O" : "X";
-    const moves = getAvailableMoves(board);
-    for (let i = 0; i < moves.length; i += 1) {
-      const p = board.slice();
-      p[moves[i]] = mark;
-      if (checkWinner(p).winner === mark) return moves[i];
-    }
-    for (let i = 0; i < moves.length; i += 1) {
-      const p = board.slice();
-      p[moves[i]] = opp;
-      if (checkWinner(p).winner === opp) return moves[i];
-    }
+    const winIdx = findTacticalMove(board, mark);
+    if (winIdx !== null) return winIdx;
+    const blockIdx = findTacticalMove(board, opp);
+    if (blockIdx !== null) return blockIdx;
     if (board[4] === null) return 4;
     const corners = [0, 2, 6, 8].filter((c) => board[c] === null);
     if (corners.length > 0) {
@@ -115,6 +121,7 @@
     makeMove,
     getAvailableMoves,
     chooseCpuMove,
+    findTacticalMove,
     resetRound,
   };
 
