@@ -298,3 +298,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   border-color: var(--emerald);
   background: var(--emerald-bg);
 }
+
+.ttt-cell[data-mark="X"] { color: var(--blue); }
+.ttt-cell[data-mark="O"] { color: var(--amber); }
