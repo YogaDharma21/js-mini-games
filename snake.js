@@ -46,11 +46,18 @@
     };
   }
 
+  function queueDirection(state, dir) {
+    if (!DIRECTIONS[dir]) return state;
+    if (isOppositeDirection(dir, state.direction)) return state;
+    return { ...state, nextDirection: dir, directionLocked: false };
+  }
+
   const api = {
     DIRECTIONS,
     isOppositeDirection,
     computeSpeedMs,
     createSnakeState,
+    queueDirection,
   };
 
   if (typeof module !== "undefined" && module.exports) {
