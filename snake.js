@@ -19,6 +19,21 @@
     return Math.max(70, 150 - score * 4);
   }
 
+  function spawnFood(cols, rows, snake, rng) {
+    const occupied = new Set(snake.map((seg) => seg.x + "," + seg.y));
+    const open = [];
+    for (let y = 0; y < rows; y += 1) {
+      for (let x = 0; x < cols; x += 1) {
+        if (!occupied.has(x + "," + y)) {
+          open.push({ x, y });
+        }
+      }
+    }
+    if (open.length === 0) return null;
+    const rand = typeof rng === "function" ? rng : Math.random;
+    return open[Math.floor(rand() * open.length) % open.length];
+  }
+
   function createSnakeState(options) {
     const opts = options || {};
     const cols = opts.cols || 20;
@@ -29,7 +44,7 @@
       ? opts.snake.map((s) => ({ x: s.x, y: s.y }))
       : [{ x: cx, y: cy }, { x: cx - 1, y: cy }, { x: cx - 2, y: cy }];
     const dir = DIRECTIONS[opts.direction] ? opts.direction : "right";
-    const food = opts.food || { x: cx + 3, y: cy };
+    const food = opts.food !== undefined ? opts.food : spawnFood(cols, rows, snake, opts.rng);
     return {
       cols,
       rows,
@@ -57,6 +72,7 @@
     isOppositeDirection,
     computeSpeedMs,
     createSnakeState,
+    spawnFood,
     queueDirection,
   };
 
