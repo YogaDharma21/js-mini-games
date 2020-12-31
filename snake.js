@@ -67,6 +67,27 @@
     return { ...state, nextDirection: dir, directionLocked: false };
   }
 
+  function stepSnake(state, rng) {
+    if (state.status === "paused" || state.status === "over" || state.status === "won") {
+      return state;
+    }
+    const activeDir = state.nextDirection;
+    const delta = DIRECTIONS[activeDir];
+    let nx = state.snake[0].x + delta.x;
+    let ny = state.snake[0].y + delta.y;
+    const ateFood = false;
+    const head = { x: nx, y: ny };
+    const nextSnake = [head].concat(ateFood ? state.snake : state.snake.slice(0, -1));
+    return {
+      ...state,
+      snake: nextSnake,
+      direction: activeDir,
+      nextDirection: activeDir,
+      directionLocked: false,
+      status: "running",
+    };
+  }
+
   const api = {
     DIRECTIONS,
     isOppositeDirection,
@@ -74,6 +95,7 @@
     createSnakeState,
     spawnFood,
     queueDirection,
+    stepSnake,
   };
 
   if (typeof module !== "undefined" && module.exports) {
