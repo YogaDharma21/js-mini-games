@@ -78,16 +78,25 @@
     if (nx < 0 || ny < 0 || nx >= state.cols || ny >= state.rows) {
       return { ...state, direction: activeDir, directionLocked: false, status: "over" };
     }
-    const ateFood = false;
+    const ateFood = Boolean(state.food && nx === state.food.x && ny === state.food.y);
     const head = { x: nx, y: ny };
     const nextSnake = [head].concat(ateFood ? state.snake : state.snake.slice(0, -1));
+    const nextScore = ateFood ? state.score + 1 : state.score;
+    const nextHigh = state.highScore;
+    const nextSpeed = state.speedMs;
+    const nextFood = ateFood ? spawnFood(state.cols, state.rows, nextSnake, rng) : state.food;
+    const nextStatus = ateFood && nextFood === null ? "won" : "running";
     return {
       ...state,
       snake: nextSnake,
       direction: activeDir,
       nextDirection: activeDir,
       directionLocked: false,
-      status: "running",
+      food: nextFood,
+      score: nextScore,
+      highScore: nextHigh,
+      speedMs: nextSpeed,
+      status: nextStatus,
     };
   }
 
