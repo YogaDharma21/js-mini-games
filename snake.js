@@ -75,6 +75,9 @@
     const delta = DIRECTIONS[activeDir];
     let nx = state.snake[0].x + delta.x;
     let ny = state.snake[0].y + delta.y;
+    if (nx < 0 || ny < 0 || nx >= state.cols || ny >= state.rows) {
+      return { ...state, direction: activeDir, directionLocked: false, status: "over" };
+    }
     const ateFood = false;
     const head = { x: nx, y: ny };
     const nextSnake = [head].concat(ateFood ? state.snake : state.snake.slice(0, -1));
