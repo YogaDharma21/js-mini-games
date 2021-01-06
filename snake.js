@@ -86,8 +86,8 @@
     const head = { x: nx, y: ny };
     const nextSnake = [head].concat(ateFood ? state.snake : state.snake.slice(0, -1));
     const nextScore = ateFood ? state.score + 1 : state.score;
-    const nextHigh = state.highScore;
-    const nextSpeed = state.speedMs;
+    const nextHigh = Math.max(state.highScore, nextScore);
+    const nextSpeed = computeSpeedMs(nextScore);
     const nextFood = ateFood ? spawnFood(state.cols, state.rows, nextSnake, rng) : state.food;
     const nextStatus = ateFood && nextFood === null ? "won" : "running";
     return {
