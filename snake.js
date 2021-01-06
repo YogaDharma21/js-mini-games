@@ -79,7 +79,7 @@
       return { ...state, direction: activeDir, directionLocked: false, status: "over" };
     }
     const ateFood = Boolean(state.food && nx === state.food.x && ny === state.food.y);
-    const bodyToCheck = state.snake;
+    const bodyToCheck = ateFood ? state.snake : state.snake.slice(0, -1);
     if (bodyToCheck.some((seg) => seg.x === nx && seg.y === ny)) {
       return { ...state, direction: activeDir, directionLocked: false, status: "over" };
     }
