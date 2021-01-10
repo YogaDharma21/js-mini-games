@@ -75,7 +75,10 @@
     const delta = DIRECTIONS[activeDir];
     let nx = state.snake[0].x + delta.x;
     let ny = state.snake[0].y + delta.y;
-    if (nx < 0 || ny < 0 || nx >= state.cols || ny >= state.rows) {
+    if (state.wrapWalls) {
+      nx = (nx + state.cols) % state.cols;
+      ny = (ny + state.rows) % state.rows;
+    } else if (nx < 0 || ny < 0 || nx >= state.cols || ny >= state.rows) {
       return { ...state, direction: activeDir, directionLocked: false, status: "over" };
     }
     const ateFood = Boolean(state.food && nx === state.food.x && ny === state.food.y);
@@ -104,6 +107,12 @@
     };
   }
 
+  function togglePause(state) {
+    if (state.status === "running") return { ...state, status: "paused" };
+    if (state.status === "paused" || state.status === "ready") return { ...state, status: "running" };
+    return state;
+  }
+
   const api = {
     DIRECTIONS,
     isOppositeDirection,
@@ -112,6 +121,7 @@
     spawnFood,
     queueDirection,
     stepSnake,
+    togglePause,
   };
 
   if (typeof module !== "undefined" && module.exports) {
