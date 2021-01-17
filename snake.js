@@ -113,6 +113,17 @@
     return state;
   }
 
+  function resetSnake(state, options) {
+    const opts = options || {};
+    return createSnakeState({
+      cols: state.cols,
+      rows: state.rows,
+      highScore: state.highScore,
+      wrapWalls: opts.wrapWalls !== undefined ? opts.wrapWalls : state.wrapWalls,
+      rng: opts.rng,
+    });
+  }
+
   const api = {
     DIRECTIONS,
     isOppositeDirection,
@@ -122,6 +133,7 @@
     queueDirection,
     stepSnake,
     togglePause,
+    resetSnake,
   };
 
   if (typeof module !== "undefined" && module.exports) {
