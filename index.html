@@ -95,11 +95,41 @@
           <button class="ttt-cell num" type="button" data-cell="8" aria-label="Cell 9"></button>
         </div>
       </section>
+      <section class="card game-panel" id="panel-snake" data-panel="snake" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">Canvas Snake</h2>
+          <div class="row-controls">
+            <label class="badge badge-info"><input type="checkbox" id="snake-wrap"> Wrap Walls</label>
+            <button class="btn btn-primary" id="snake-toggle" type="button">Start</button>
+            <button class="btn" id="snake-reset" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><span class="kpi-label">Score</span><span class="kpi-value num" id="snake-score">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">High Score</span><span class="kpi-value num" id="snake-high">0</span></div>
+          <div class="kpi-box"><span class="kpi-label">Speed</span><span class="kpi-value num" id="snake-speed">150ms</span></div>
+        </div>
+        <div class="snake-stage">
+          <canvas id="snake-canvas" width="360" height="360"></canvas>
+          <div>
+            <p class="feedback-line" id="snake-status">Press Start or Space to play.</p>
+            <div class="dpad" aria-label="Direction pad">
+              <span class="dpad-spacer"></span>
+              <button class="btn" type="button" data-dir="up">Up</button>
+              <span class="dpad-spacer"></span>
+              <button class="btn" type="button" data-dir="left">Left</button>
+              <button class="btn" type="button" data-dir="down">Down</button>
+              <button class="btn" type="button" data-dir="right">Right</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
   <script src="guess.js"></script>
   <script src="rps.js"></script>
   <script src="tictactoe.js"></script>
+  <script src="snake.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
