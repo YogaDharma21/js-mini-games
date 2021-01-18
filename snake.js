@@ -63,8 +63,8 @@
 
   function queueDirection(state, dir) {
     if (!DIRECTIONS[dir]) return state;
-    if (isOppositeDirection(dir, state.direction)) return state;
-    return { ...state, nextDirection: dir, directionLocked: false };
+    if (state.directionLocked || isOppositeDirection(dir, state.direction)) return state;
+    return { ...state, nextDirection: dir, directionLocked: true };
   }
 
   function stepSnake(state, rng) {
