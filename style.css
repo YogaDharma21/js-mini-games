@@ -301,3 +301,27 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 .ttt-cell[data-mark="X"] { color: var(--blue); }
 .ttt-cell[data-mark="O"] { color: var(--amber); }
+
+.snake-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+#snake-canvas {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: block;
+  max-width: 100%;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dpad-spacer { visibility: hidden; }
