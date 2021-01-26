@@ -293,7 +293,49 @@
         else snakeStatusEl.textContent = "Press Start or Space to play.";
       }
     }
-    if (Snake && canvas) renderSnake();
+    function scheduleSnakeTick() {
+      if (snakeTimerId !== null) clearTimeout(snakeTimerId);
+      if (!snakeState || snakeState.status !== "running") return;
+      snakeTimerId = setTimeout(() => {
+        snakeState = Snake.stepSnake(snakeState);
+        if (snakeState.highScore > stats.snakeHigh) {
+          stats.snakeHigh = snakeState.highScore;
+          saveStats(stats);
+        }
+        renderSnake();
+        if (snakeState.status === "running") scheduleSnakeTick();
+      }, snakeState.speedMs);
+    }
+    if (Snake && canvas) {
+      if (snakeToggleEl) {
+        snakeToggleEl.addEventListener("click", () => {
+          snakeState = Snake.togglePause(snakeState);
+          renderSnake();
+          if (snakeState.status === "running") scheduleSnakeTick();
+          else if (snakeTimerId !== null) { clearTimeout(snakeTimerId); snakeTimerId = null; }
+        });
+      }
+      if (snakeResetEl) {
+        snakeResetEl.addEventListener("click", () => {
+          if (snakeTimerId !== null) { clearTimeout(snakeTimerId); snakeTimerId = null; }
+          snakeState = Snake.resetSnake(snakeState);
+          renderSnake();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (activeTab !== "snake") return;
+
+        const map = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
+        if (map[e.key]) {
+          snakeState = Snake.queueDirection(snakeState, map[e.key]);
+        } else if (e.key === " ") {
+          snakeState = Snake.togglePause(snakeState);
+          renderSnake();
+          if (snakeState.status === "running") scheduleSnakeTick();
+        }
+      });
+      renderSnake();
+    }
   }
 
   if (typeof document !== "undefined") {
