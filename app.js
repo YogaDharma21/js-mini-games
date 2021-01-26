@@ -239,6 +239,61 @@
       });
       renderTtt();
     }
+
+    const Snake = root.SnakeGame;
+    const canvas = document.getElementById("snake-canvas");
+    const snakeScoreEl = document.getElementById("snake-score");
+    const snakeHighEl = document.getElementById("snake-high");
+    const snakeSpeedEl = document.getElementById("snake-speed");
+    const snakeStatusEl = document.getElementById("snake-status");
+    const snakeToggleEl = document.getElementById("snake-toggle");
+    const snakeResetEl = document.getElementById("snake-reset");
+    const snakeWrapEl = document.getElementById("snake-wrap");
+    const dpadBtns = Array.from(document.querySelectorAll("[data-dir]"));
+    let snakeTimerId = null;
+    let snakeState = Snake ? Snake.createSnakeState({ highScore: stats.snakeHigh }) : null;
+    function pauseSnakeLoop() {
+      if (snakeTimerId !== null) {
+        clearTimeout(snakeTimerId);
+        snakeTimerId = null;
+      }
+      if (Snake && snakeState && snakeState.status === "running") {
+        snakeState = Snake.togglePause(snakeState);
+        renderSnake();
+      }
+    }
+    function renderSnake() {
+      if (!snakeState || !canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        const cellW = canvas.width / snakeState.cols;
+        const cellH = canvas.height / snakeState.rows;
+        ctx.fillStyle = "#08090b";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (snakeState.food) {
+          ctx.fillStyle = "#c99a90";
+          ctx.fillRect(snakeState.food.x * cellW + 2, snakeState.food.y * cellH + 2, cellW - 4, cellH - 4);
+        }
+        snakeState.snake.forEach((seg, idx) => {
+          ctx.fillStyle = idx === 0 ? "#f4f4f2" : "#a9bfa9";
+          ctx.fillRect(seg.x * cellW + 1, seg.y * cellH + 1, cellW - 2, cellH - 2);
+        });
+      }
+      if (snakeScoreEl) snakeScoreEl.textContent = String(snakeState.score);
+      if (snakeHighEl) snakeHighEl.textContent = String(snakeState.highScore);
+      if (snakeSpeedEl) snakeSpeedEl.textContent = snakeState.speedMs + "ms";
+      if (snakeToggleEl) {
+        snakeToggleEl.textContent = snakeState.status === "running" ? "Pause" : snakeState.status === "paused" ? "Resume" : "Start";
+      }
+      if (snakeStatusEl) {
+        if (snakeState.status === "over") snakeStatusEl.textContent = "Game over. Press Reset to play again.";
+        else if (snakeState.status === "won") snakeStatusEl.textContent = "Board cleared.";
+        else if (snakeState.status === "paused") snakeStatusEl.textContent = "Paused.";
+        else if (snakeState.status === "running") snakeStatusEl.textContent = "Running.";
+        else snakeStatusEl.textContent = "Press Start or Space to play.";
+      }
+    }
+    if (Snake && canvas) renderSnake();
   }
 
   if (typeof document !== "undefined") {
