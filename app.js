@@ -322,6 +322,11 @@
           renderSnake();
         });
       }
+      if (snakeWrapEl) {
+        snakeWrapEl.addEventListener("change", () => {
+          snakeState = { ...snakeState, wrapWalls: snakeWrapEl.checked };
+        });
+      }
       document.addEventListener("keydown", (e) => {
         if (activeTab !== "snake") return;
 
