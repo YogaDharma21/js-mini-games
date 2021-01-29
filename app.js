@@ -327,6 +327,11 @@
           snakeState = { ...snakeState, wrapWalls: snakeWrapEl.checked };
         });
       }
+      dpadBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          snakeState = Snake.queueDirection(snakeState, btn.getAttribute("data-dir"));
+        });
+      });
       document.addEventListener("keydown", (e) => {
         if (activeTab !== "snake") return;
 
