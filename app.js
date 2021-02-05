@@ -32,7 +32,7 @@
     const stats = loadStats();
     function switchTab(tabId) {
       activeTab = tabId;
-
+      if (tabId !== "snake" && typeof pauseSnakeLoop === "function") pauseSnakeLoop();
       tabs.forEach((btn) => {
         btn.classList.toggle("is-active", btn.getAttribute("data-tab") === tabId);
       });
