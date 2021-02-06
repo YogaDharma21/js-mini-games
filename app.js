@@ -334,7 +334,9 @@
       });
       document.addEventListener("keydown", (e) => {
         if (activeTab !== "snake") return;
-
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+          e.preventDefault();
+        }
         const map = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
         if (map[e.key]) {
           snakeState = Snake.queueDirection(snakeState, map[e.key]);
