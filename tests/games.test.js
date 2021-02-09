@@ -94,3 +94,25 @@ test("SnakeGame moves, eats food to grow, and detects wall collisions", () => {
   const hit = SnakeGame.stepSnake(wallStart);
   assert.equal(hit.status, "over");
 });
+
+test("SnakeGame allows stepping into vacated tail cell and supports wrapWalls", () => {
+  const loop = SnakeGame.createSnakeState({
+    cols: 6,
+    rows: 6,
+    snake: [{ x: 2, y: 2 }, { x: 3, y: 2 }, { x: 3, y: 3 }, { x: 2, y: 3 }],
+    direction: "down",
+    food: { x: 0, y: 0 },
+  });
+  const safe = SnakeGame.stepSnake(loop);
+  assert.equal(safe.status, "running");
+  const wrapped = SnakeGame.createSnakeState({
+    cols: 5,
+    rows: 5,
+    snake: [{ x: 4, y: 2 }, { x: 3, y: 2 }],
+    wrapWalls: true,
+    food: { x: 0, y: 0 },
+  });
+  const afterWrap = SnakeGame.stepSnake(wrapped);
+  assert.equal(afterWrap.snake[0].x, 0);
+  assert.equal(afterWrap.status, "running");
+});
