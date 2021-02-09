@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const GuessGame = require("../guess.js");
 const RpsGame = require("../rps.js");
 const TicTacToe = require("../tictactoe.js");
+const SnakeGame = require("../snake.js");
 
 test("GuessGame validates whole integers and resolves winning guess", () => {
   const g = GuessGame.createGuessGame({ target: 42 });
@@ -72,4 +73,24 @@ test("TicTacToe CPU wins or blocks threats and rejects out-of-bounds", () => {
   const st = TicTacToe.createBoardState("pvp");
   assert.equal(TicTacToe.makeMove(st, 9).ok, false);
   assert.equal(TicTacToe.makeMove(st, -1).ok, false);
+});
+
+test("SnakeGame moves, eats food to grow, and detects wall collisions", () => {
+  const start = SnakeGame.createSnakeState({
+    cols: 10,
+    rows: 10,
+    snake: [{ x: 4, y: 5 }, { x: 3, y: 5 }, { x: 2, y: 5 }],
+    food: { x: 5, y: 5 },
+  });
+  const ate = SnakeGame.stepSnake(start, () => 0);
+  assert.equal(ate.score, 1);
+  assert.equal(ate.snake.length, 4);
+  const wallStart = SnakeGame.createSnakeState({
+    cols: 5,
+    rows: 5,
+    snake: [{ x: 4, y: 2 }, { x: 3, y: 2 }],
+    food: { x: 0, y: 0 },
+  });
+  const hit = SnakeGame.stepSnake(wallStart);
+  assert.equal(hit.status, "over");
 });
