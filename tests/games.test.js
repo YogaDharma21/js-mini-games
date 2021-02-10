@@ -116,3 +116,15 @@ test("SnakeGame allows stepping into vacated tail cell and supports wrapWalls", 
   assert.equal(afterWrap.snake[0].x, 0);
   assert.equal(afterWrap.status, "running");
 });
+
+test("SnakeGame blocks 180 reversal and spawns food off snake body", () => {
+  let st = SnakeGame.createSnakeState({ cols: 4, rows: 4 });
+  st = SnakeGame.queueDirection(st, "left");
+  assert.equal(st.nextDirection, "right");
+  st = SnakeGame.queueDirection(st, "up");
+  st = SnakeGame.queueDirection(st, "left");
+  assert.equal(st.nextDirection, "up");
+  const occupied = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }];
+  const food = SnakeGame.spawnFood(2, 2, occupied, () => 0);
+  assert.deepEqual(food, { x: 1, y: 1 });
+});
