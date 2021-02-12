@@ -30,6 +30,15 @@
     const tabs = Array.from(document.querySelectorAll('[data-tab]'));
     const panels = Array.from(document.querySelectorAll('[data-panel]'));
     const stats = loadStats();
+    function renderOverview() {
+      const gEl = document.getElementById("ov-guess-best");
+      const rEl = document.getElementById("ov-rps-streak");
+      const sEl = document.getElementById("ov-snake-high");
+      if (gEl) gEl.textContent = stats.guessBest === null ? "-" : String(stats.guessBest);
+      if (rEl) rEl.textContent = String(stats.rpsBestStreak || 0);
+      if (sEl) sEl.textContent = String(stats.snakeHigh || 0);
+    }
+    renderOverview();
     function switchTab(tabId) {
       activeTab = tabId;
       if (tabId !== "snake" && typeof pauseSnakeLoop === "function") pauseSnakeLoop();
@@ -83,6 +92,7 @@
         if (guessState.bestScore !== stats.guessBest) {
           stats.guessBest = guessState.bestScore;
           saveStats(stats);
+          renderOverview();
         }
         if (guessInputEl) guessInputEl.value = "";
         renderGuess();
@@ -145,6 +155,7 @@
         if (rpsState.bestStreak > stats.rpsBestStreak) {
           stats.rpsBestStreak = rpsState.bestStreak;
           saveStats(stats);
+          renderOverview();
         }
         renderRps(res.round || null);
       }
@@ -301,6 +312,7 @@
         if (snakeState.highScore > stats.snakeHigh) {
           stats.snakeHigh = snakeState.highScore;
           saveStats(stats);
+          renderOverview();
         }
         renderSnake();
         if (snakeState.status === "running") scheduleSnakeTick();
