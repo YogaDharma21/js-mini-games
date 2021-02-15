@@ -9,7 +9,13 @@
       if (typeof localStorage === "undefined") return { guessBest: null, rpsBestStreak: 0, snakeHigh: 0 };
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { guessBest: null, rpsBestStreak: 0, snakeHigh: 0 };
-      return JSON.parse(raw) || { guessBest: null, rpsBestStreak: 0, snakeHigh: 0 };
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return { guessBest: null, rpsBestStreak: 0, snakeHigh: 0 };
+      return {
+        guessBest: typeof parsed.guessBest === "number" ? parsed.guessBest : null,
+        rpsBestStreak: typeof parsed.rpsBestStreak === "number" ? parsed.rpsBestStreak : 0,
+        snakeHigh: typeof parsed.snakeHigh === "number" ? parsed.snakeHigh : 0,
+      };
     } catch (_err) {
       return { guessBest: null, rpsBestStreak: 0, snakeHigh: 0 };
     }
