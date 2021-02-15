@@ -13,3 +13,13 @@ Vanilla HTML, CSS, and JavaScript browser mini-games with zero external dependen
 ## Tic-Tac-Toe
 - Switch between 2-player local PvP and tactical CPU opponent.
 - Alternates starting mark each round and tracks X/O/Draw tallies.
+
+## Canvas Snake
+- 20x20 canvas grid with Arrow/WASD controls, mobile D-pad, and Spacebar pause.
+- Optional wall-wrap toggle and progressive tick speed scaling.
+
+## Local Usage and Tests
+Open `index.html` directly in a browser or serve locally, and run pure-logic checks via Node:
+```bash
+node --test tests/games.test.js
+```
