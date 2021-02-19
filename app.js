@@ -74,6 +74,7 @@
       let guessState = Guess.createGuessGame({ difficulty: guessDiffEl ? guessDiffEl.value : "normal", bestScore: stats.guessBest });
       function renderGuess() {
         if (guessRangeEl) guessRangeEl.textContent = guessState.min + "-" + guessState.max;
+        if (guessInputEl) { guessInputEl.min = String(guessState.min); guessInputEl.max = String(guessState.max); }
         if (guessAttemptsEl) guessAttemptsEl.textContent = guessState.attempts + " / " + guessState.maxAttempts;
         if (guessBestEl) guessBestEl.textContent = guessState.bestScore === null ? "-" : String(guessState.bestScore);
         if (guessBadgeEl) {
